@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cuestionario Supletorio - Lengua y Literatura (10mo EGBS)</title>
+  <!-- Fuente de Google Fonts para tipografía moderna y clara -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      /* Paleta de colores amigables con el aprendizaje y libre de neones */
+      --bg-primary: #FAF9F6;      /* Fondo crema suave / arena */
+      --bg-card: #FFFFFF;         /* Fondo de tarjetas blanco */
+      --text-main: #2C3E50;       /* Texto oscuro suave */
+      --text-muted: #5D6D7E;      /* Texto secundario */
+      --color-primary: #4A6FA5;   /* Azul pizarra para elementos principales */
+      --color-primary-hover: #34495E;
+      --color-accent: #E5A93B;    /* Dorado mate para detalles y decoraciones */
+      
+      /* Colores para respuestas correctas (Verde salvia/bosque) */
+      --color-correct-bg: #E8F5E9;
+      --color-correct-border: #A5D6A7;
+      --color-correct-text: #1B5E20;
+      --color-correct-dark: #2E7D32;
+      
+      /* Colores para respuestas incorrectas (Coral/terracota) */
+      --color-incorrect-bg: #FFEBEE;
+      --color-incorrect-border: #FFCDD2;
+      --color-incorrect-text: #C62828;
+      --color-incorrect-dark: #B71C1C;
+      
+      --border-radius: 16px;
+      --box-shadow: 0 8px 24px rgba(44, 62, 80, 0.05);
+      --transition: all 0.25s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      align-items: center;
+      padding: 16px;
+    }
+
+    header {
+      width: 100%;
+      max-width: 600px;
+      margin-bottom: 24px;
+      text-align: center;
+      padding: 12px;
+    }
+
+    header h1 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: 4px;
+    }
+
+    header p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    main {
+      width: 100%;
+      max-width: 600px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border-radius: var(--border-radius);
+      box-shadow: var(--box-shadow);
+      padding: 24px;
+      width: 100%;
+      border: 1px solid rgba(0, 0, 0, 0.03);
+      transition: var(--transition);
+      margin-bottom: 24px;
+    }
+
+    /* Ocultar secciones inactivas */
+    .hidden {
+      display: none !important;
+    }
+
+    /* Pantalla de Registro */
+    .register-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      text-align: center;
+      color: var(--color-primary);
+    }
+
+    .register-description {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text-main);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 14px 16px;
+      border: 2px solid #E2E8F0;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      color: var(--text-main);
+      background-color: #FAFBFD;
+      transition: var(--transition);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--color-primary);
+      background-color: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(74, 111, 165, 0.15);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 16px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #FFFFFF;
+      background-color: var(--color-primary);
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: 0 4px 12px rgba(74, 111, 165, 0.2);
+    }
+
+    .btn:hover {
+      background-color: var(--color-primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      background-color: #CBD5E1;
+      color: #94A3B8;
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
+    }
+
+    /* Pantalla del Cuestionario */
+    .student-badge {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #F0F4F8;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--color-primary);
+      margin-bottom: 16px;
+    }
+
+    .progress-container {
+      margin-bottom: 24px;
+    }
+
+    .progress-text {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 8px;
+      background-color: #E2E8F0;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background-color: var(--color-primary);
+      border-radius: 99px;
+      transition: width 0.3s ease;
+    }
+
+    .question-topic {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--color-accent);
+      margin-bottom: 8px;
+    }
+
+    .question-text {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: var(--text-main);
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .option-btn {
+      background-color: #FFFFFF;
+      border: 2px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      transition: var(--transition);
+      color: var(--text-main);
+      font-family: inherit;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .option-letter {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      background-color: #F1F5F9;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--color-primary);
+      background-color: #F8FAFC;
+    }
+
+    /* Estilos de respuestas tras calificar */
+    .option-btn.correct {
+      background-color: var(--color-correct-bg);
+      border-color: var(--color-correct-border);
+      color: var(--color-correct-text);
+      font-weight: 600;
+    }
+
+    .option-btn.correct .option-letter {
+      background-color: var(--color-correct-border);
+      color: var(--color-correct-text);
+    }
+
+    .option-btn.incorrect {
+      background-color: var(--color-incorrect-bg);
+      border-color: var(--color-incorrect-border);
+      color: var(--color-incorrect-text);
+      font-weight: 600;
+    }
+
+    .option-btn.incorrect .option-letter {
+      background-color: var(--color-incorrect-border);
+      color: var(--color-incorrect-text);
+    }
+
+    .option-btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.85;
+    }
+
+    /* Panel de Retroalimentación */
+    .feedback-panel {
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 24px;
+      border: 1px solid transparent;
+      animation: slideIn 0.3s ease;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .feedback-panel.correct {
+      background-color: var(--color-correct-bg);
+      border-color: var(--color-correct-border);
+      color: var(--color-correct-text);
+    }
+
+    .feedback-panel.incorrect {
+      background-color: var(--color-incorrect-bg);
+      border-color: var(--color-incorrect-border);
+      color: var(--color-incorrect-text);
+    }
+
+    .feedback-status {
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .feedback-reflection {
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    /* Pantalla de Resultados */
+    .results-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .results-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: 8px;
+    }
+
+    .score-circle-container {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .score-circle {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background-color: #F8FAFC;
+      border: 6px solid var(--color-primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(74, 111, 165, 0.1);
+    }
+
+    .score-number {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--color-primary);
+      line-height: 1.1;
+    }
+
+    .score-max {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      border-top: 1px solid #E2E8F0;
+      padding-top: 2px;
+      margin-top: 2px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background-color: #F8FAFC;
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+      border: 1px solid #E2E8F0;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .stat-value {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .message-box {
+      background-color: #F8FAFC;
+      border-left: 4px solid var(--color-accent);
+      padding: 16px;
+      border-radius: 0 12px 12px 0;
+      font-size: 0.95rem;
+      margin-bottom: 28px;
+    }
+
+    .review-section {
+      margin-top: 28px;
+      border-top: 1px solid #E2E8F0;
+      padding-top: 20px;
+    }
+
+    .review-section h3 {
+      font-size: 1.1rem;
+      margin-bottom: 16px;
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    .review-item {
+      background-color: #FAFBFD;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .review-item-q {
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+      color: var(--text-main);
+    }
+
+    .review-item-answers {
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .ans-incorrect {
+      color: var(--color-incorrect-dark);
+      font-weight: 600;
+    }
+
+    .ans-correct {
+      color: var(--color-correct-dark);
+      font-weight: 600;
+    }
+
+    .review-item-explanation {
+      background-color: #FFFFFF;
+      border-left: 3px solid var(--color-correct-border);
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      border-radius: 0 6px 6px 0;
+    }
+
+    /* Footer informativo */
+    footer {
+      width: 100%;
+      max-width: 600px;
+      text-align: center;
+      padding: 16px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(0,0,0,0.05);
+      margin-top: auto;
+    }
+
+    /* Soporte táctil y optimización móvil */
+    @media (max-width: 480px) {
+      body {
+        padding: 10px;
+      }
+      
+      header h1 {
+        font-size: 1.4rem;
+      }
+
+      .card {
+        padding: 16px;
+      }
+
+      .question-text {
+        font-size: 1.05rem;
+      }
+
+      .option-btn {
+        padding: 12px;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Cuestionario de Lengua y Literatura</h1>
+    <p>Preparación para Examen Supletorio - 10mo EGBS</p>
+  </header>
+
+  <main>
+    
+    <!-- PANTALLA 1: REGISTRO -->
+    <div id="screen-register" class="card">
+      <h2 class="register-title">¡Bienvenido al Cuestionario de Práctica!</h2>
+      <p class="register-description">
+        Este cuestionario te ayudará a repasar para tu examen supletorio. Puedes intentarlo todas las veces que quieras. Ingresa tus datos para empezar:
+      </p>
+      
+      <div class="form-group">
+        <label for="student-name">Nombre Completo:</label>
+        <input type="text" id="student-name" class="form-control" placeholder="Ej. Juan Pérez" autocomplete="off">
+      </div>
+      
+      <div class="form-group">
+        <label for="student-course">Curso y Paralelo:</label>
+        <input type="text" id="student-course" class="form-control" placeholder="Ej. 10mo A" autocomplete="off">
+      </div>
+      
+      <button id="btn-start" class="btn" disabled>Comenzar Cuestionario</button>
+    </div>
+
+    <!-- PANTALLA 2: CUESTIONARIO -->
+    <div id="screen-quiz" class="card hidden">
+      <div class="student-badge">
+        <span id="badge-name">Estudiante</span>
+        <span id="badge-course">Curso</span>
+      </div>
+
+      <div class="progress-container">
+        <div class="progress-text">
+          <span>Progreso de la Prueba</span>
+          <span id="progress-indicator">Pregunta 1 de 30</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div id="progress-bar" class="progress-bar"></div>
+        </div>
+      </div>
+
+      <div id="question-box">
+        <div id="question-topic" class="question-topic">Tema</div>
+        <h2 id="question-text" class="question-text">Pregunta de prueba</h2>
+        
+        <div id="options-list" class="options-list">
+          <!-- Opciones cargadas dinámicamente -->
+        </div>
+
+        <!-- Panel de Feedback (se activa tras seleccionar una opción) -->
+        <div id="feedback-panel" class="feedback-panel hidden">
+          <div id="feedback-status" class="feedback-status">
+            <!-- Icono y estado -->
+          </div>
+          <p id="feedback-reflection" class="feedback-reflection">
+            <!-- Reflexión / Explicación -->
+          </p>
+        </div>
+
+        <button id="btn-next" class="btn hidden">Siguiente Pregunta</button>
+      </div>
+    </div>
+
+    <!-- PANTALLA 3: RESULTADOS -->
+    <div id="screen-results" class="card hidden">
+      <div class="results-header">
+        <h2 class="results-title">Resultado de tu Práctica</h2>
+        <p id="results-student" style="font-weight: 600; color: var(--text-muted); margin-bottom: 16px;"></p>
+        
+        <div class="score-circle-container">
+          <div class="score-circle">
+            <span id="score-number" class="score-number">10.0</span>
+            <span class="score-max">sobre 10</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Aciertos</div>
+          <div id="stat-correct" class="stat-value" style="color: var(--color-correct-dark)">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Errores</div>
+          <div id="stat-incorrect" class="stat-value" style="color: var(--color-incorrect-dark)">0</div>
+        </div>
+      </div>
+
+      <div id="message-box" class="message-box">
+        <!-- Mensaje personalizado -->
+      </div>
+
+      <button id="btn-restart" class="btn" style="margin-bottom: 24px;">Volver a Intentar</button>
+
+      <!-- Sección de revisión pedagógica -->
+      <div id="review-section" class="review-section hidden">
+        <h3>Revisión de tus respuestas incorrectas:</h3>
+        <div id="review-list">
+          <!-- Detalles de preguntas falladas -->
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    &copy; 2026 Materia: Lengua y Literatura - 10mo año de Educación General Básica Superior.
+  </footer>
+
+  <script>
+    // =========================================================================
+    // CONFIGURACIÓN DE GOOGLE SHEETS
+    // =========================================================================
+    // Cuando desees conectar con Google Sheets, despliega un Google Apps Script 
+    // como "Aplicación web" y pega la URL resultante en esta variable.
+    const GOOGLE_SHEETS_URL = ""; 
+
+    // =========================================================================
+    // BANCO DE PREGUNTAS (30 PREGUNTAS)
+    // =========================================================================
+    const questions = [
+      {
+        topic: "La Oralidad",
+        question: "Ordene los pasos para realizar una comunicación oral efectiva, desde la intención inicial hasta la expresión complementada.\n1. Integrar gestos, postura corporal y mirada.\n2. Seleccionar palabras y tono de voz adecuados.\n3. Realizar el intercambio comunicativo con el interlocutor.\n4. Determinar la vivencia o historia que se desea compartir.",
+        options: [
+          "1 - 2 - 3 - 4",
+          "4 - 2 - 1 - 3",
+          "1 - 3 - 2 - 4",
+          "4 - 1 - 2 - 3"
+        ],
+        correctIndex: 1,
+        reflection: "El proceso comunicativo lógico inicia con la intención o la historia que deseamos compartir (4), luego estructuramos internamente el vocabulario y tono idóneo (2), lo acompañamos con gestos y lenguaje corporal complementario (1) y finalmente lo ejecutamos al conversar con nuestro interlocutor (3)."
+      },
+      {
+        topic: "Las Lenguas y Jergas",
+        question: "¿Las expresiones de la jerga juvenil son muy duraderas y permanecen iguales generación tras generación sin cambiar?",
+        options: [
+          "Verdadero",
+          "Falso"
+        ],
+        correctIndex: 1,
+        reflection: "La jerga juvenil es sumamente dinámica y efímera. Cambia a gran velocidad de una generación a otra para diferenciar la identidad de los adolescentes del mundo adulto y de épocas pasadas."
+      },
+      {
+        topic: "Las Lenguas y Jergas",
+        question: "¿Una persona culta y educada puede llegar a utilizar el registro vulgar intencionalmente, por ejemplo, al actuar en una obra de teatro?",
+        options: [
+          "Verdadero",
+          "Falso"
+        ],
+        correctIndex: 0,
+        reflection: "El dominio del lenguaje no significa usar siempre un estilo formal. Una persona instruida posee la capacidad de adaptar su vocabulario a las necesidades, como por ejemplo un actor interpretando a un personaje específico."
+      },
+      {
+        topic: "Las Lenguas y Jergas",
+        question: "¿La situación comunicativa exige que las personas adapten su forma de hablar dependiendo de si están en un juicio, en el recreo o en una consulta médica?",
+        options: [
+          "Verdadero",
+          "Falso"
+        ],
+        correctIndex: 0,
+        reflection: "A esto lo llamamos adecuación lingüística o registro. El contexto físico, la confianza y la temática nos obligan a usar expresiones formales, técnicas o informales según la situación."
+      },
+      {
+        topic: "Las Lenguas y Jergas",
+        question: "¿Las jergas utilizadas por grupos profesionales, como los médicos o abogados, se caracterizan por cambiar rápidamente todos los años, al igual que la jerga juvenil?",
+        options: [
+          "Verdadero",
+          "Falso"
+        ],
+        correctIndex: 1,
+        reflection: "Las jergas profesionales (conocidas como tecnolectos) son muy estables. Se basan en conceptos científicos o técnicos rigurosos que no dependen de la moda del momento."
+      },
+      {
+        topic: "Ensayo y Crónica Periodística",
+        question: "¿Qué parte de la estructura del ensayo argumentativo presenta los datos, ejemplos y razones que apoyan la opinión?",
+        options: [
+          "Tesis",
+          "Introducción",
+          "Desarrollo",
+          "Conclusión"
+        ],
+        correctIndex: 2,
+        reflection: "El Desarrollo es el cuerpo del ensayo. Aquí se agrupan todos los argumentos lógicos, datos y citas bibliográficas que validan o defienden la tesis planteada."
+      },
+      {
+        topic: "Ensayo y Crónica Periodística",
+        question: "¿Qué parte del ensayo argumentativo expresa la postura u opinión personal del autor que se va a defender?",
+        options: [
+          "Tesis",
+          "Introducción",
+          "Desarrollo",
+          "Conclusión"
+        ],
+        correctIndex: 0,
+        reflection: "La Tesis es la idea central, postura u opinión personal que el autor sostiene y busca justificar en el transcurso de todo el texto."
+      },
+      {
+        topic: "Ensayo y Crónica Periodística",
+        question: "¿Qué parte de la estructura de un ensayo argumentativo presenta el tema general y busca captar la atención del lector?",
+        options: [
+          "Tesis",
+          "Introducción",
+          "Desarrollo",
+          "Conclusión"
+        ],
+        correctIndex: 1,
+        reflection: "La Introducción sirve como marco inicial para ubicar al lector en el tema, motivar su interés con un gancho atractivo y guiarlo hacia la tesis."
+      },
+      {
+        topic: "Ensayo y Crónica Periodística",
+        question: "¿Qué parte del ensayo argumentativo resume las ideas principales desarrolladas y reafirma la postura del autor?",
+        options: [
+          "Tesis",
+          "Introducción",
+          "Desarrollo",
+          "Conclusión"
+        ],
+        correctIndex: 3,
+        reflection: "La Conclusión cierra el texto. Retoma de forma abreviada los argumentos clave del desarrollo para reafirmar la tesis y ofrecer una reflexión o propuesta final."
+      },
+      {
+        topic: "Ensayo y Crónica Periodística",
+        question: "En una crónica periodística, ¿qué elemento indica la responsabilidad intelectual y la identidad de quien ha escrito el texto?",
+        options: [
+          "Antetítulo",
+          "Firma del autor",
+          "Entradilla",
+          "Desarrollo o cuerpo"
+        ],
+        correctIndex: 1,
+        reflection: "La Firma del autor ubica explícitamente el nombre del periodista o investigador, lo cual otorga validez, autoría y responsabilidad ética a los hechos relatados."
+      },
+      {
+        topic: "Ensayo y Crónica Periodística",
+        question: "En una crónica periodística, ¿qué elemento se conoce como el párrafo que condensa lo esencial del hecho que motiva el texto?",
+        options: [
+          "Título",
+          "Antetítulo",
+          "Entradilla",
+          "Conclusión - cierre"
+        ],
+        correctIndex: 2,
+        reflection: "La Entradilla o lead es el primer párrafo del escrito periodístico que resume brevemente qué ocurrió y sirve de puente hacia el relato detallado."
+      },
+      {
+        topic: "Ensayo y Crónica Periodística",
+        question: "En una crónica periodística, ¿qué función cumple el 'Antetítulo'?",
+        options: [
+          "Llama la atención del lector y enuncia de forma atractiva el tema principal.",
+          "Ubica al texto en el campo o sección general al que pertenece el tema.",
+          "Presenta comentarios finales y el cierre reflexivo del texto.",
+          "Muestra el nombre del redactor del artículo."
+        ],
+        correctIndex: 1,
+        reflection: "El Antetítulo precede al título para contextualizar geográficamente o por materia el escrito (por ejemplo, 'SUCESOS', 'CULTURA' o 'EDUCACIÓN')."
+      },
+      {
+        topic: "Ensayo y Crónica Periodística",
+        question: "En una crónica, ¿qué sección amplía la información del hecho y responde en detalle a las preguntas: qué, quién, dónde, cómo, cuándo, por qué y para qué?",
+        options: [
+          "Entradilla",
+          "Firma del autor",
+          "Desarrollo o cuerpo",
+          "Antetítulo"
+        ],
+        correctIndex: 2,
+        reflection: "El Desarrollo o cuerpo es la parte más extensa del texto, en donde se narran los eventos cronológicamente, aportando diálogos, descripciones y contexto completo."
+      },
+      {
+        topic: "Ensayo y Crónica Periodística",
+        question: "¿Qué elemento de la crónica periodística corresponde a los comentarios finales y el cierre del texto?",
+        options: [
+          "Conclusión - cierre",
+          "Entradilla",
+          "Firma del autor",
+          "Título"
+        ],
+        correctIndex: 0,
+        reflection: "La Conclusión o cierre incluye las reflexiones finales del cronista, el desenlace del hecho narrado o un comentario valorativo que invita a pensar al lector."
+      },
+      {
+        topic: "Ensayo y Crónica Periodística",
+        question: "En una crónica periodística, ¿cuál es la función primordial del 'Título'?",
+        options: [
+          "Presentar el nombre de la persona que investigó y escribió el artículo.",
+          "Resumir de forma técnica todos los datos y fechas del acontecimiento.",
+          "Llamar la atención del lector y enunciar creativamente el tema principal.",
+          "Establecer la procedencia o el área temática en la parte superior."
+        ],
+        correctIndex: 2,
+        reflection: "El Título es la portada del artículo; debe ser llamativo, sintético y atractivo para capturar la curiosidad del lector de inmediato."
+      },
+      {
+        topic: "Género Dramático",
+        question: "¿Cuál es la característica más básica del género dramático (el teatro)?",
+        options: [
+          "Está destinado a ser leído únicamente en voz baja.",
+          "Está diseñado principalmente para ser representado ante un público por medio de actores.",
+          "Consiste solo en monólogos explicados exclusivamente por el autor."
+        ],
+        correctIndex: 1,
+        reflection: "El género dramático se diferencia de otros géneros porque su objetivo final no es solo la lectura individual, sino la puesta en escena y la actuación en vivo ante espectadores."
+      },
+      {
+        topic: "Género Dramático",
+        question: "¿A partir de qué festividad o ceremonia de la antigua Grecia se originó el teatro?",
+        options: [
+          "La fiesta de la vendimia (ofrecida al dios Dionisios)",
+          "La fiesta de la democracia (asamblea popular griega)",
+          "La fiesta de la guerra (ofrenda militar a Esparta)"
+        ],
+        correctIndex: 0,
+        reflection: "El teatro occidental nació de los rituales religiosos y cantos corales que los agricultores griegos dedicaban a Dionisios (dios de la vendimia y el vino) para celebrar la cosecha de uvas."
+      },
+      {
+        topic: "Elementos del Género Narrativo",
+        question: "¿Cómo se define correctamente a la voz ficticia empleada por el autor para estructurar la narración, organizar los acontecimientos y caracterizar a los personajes?",
+        options: [
+          "Personajes",
+          "Narrador",
+          "Tiempo"
+        ],
+        correctIndex: 1,
+        reflection: "El Narrador es un ente ficticio creado por el escritor para relatar la historia. Es la 'voz' que organiza el relato y nos permite ver el mundo de la obra."
+      },
+      {
+        topic: "Elementos del Género Narrativo",
+        question: "¿Cuál de las siguientes definiciones corresponde al conflicto dentro de una narración?",
+        options: [
+          "La oposición de fuerzas (internas o externas) que impulsa las acciones y transforma al personaje.",
+          "Un problema menor entre dos personajes secundarios que no altera sus emociones.",
+          "Un desacuerdo pasajero que se soluciona rápido sin consecuencias en la historia."
+        ],
+        correctIndex: 0,
+        reflection: "El conflicto es el núcleo y la tensión de la historia. Es el problema que altera el equilibrio inicial y obliga a los personajes a actuar, llevándolos a cambiar."
+      },
+      {
+        topic: "Elementos del Género Narrativo",
+        question: "En una obra narrativa, ¿qué elemento se refiere a cómo se organiza la duración y la secuencia de los acontecimientos en la historia?",
+        options: [
+          "El espacio",
+          "El tiempo",
+          "El argumento"
+        ],
+        correctIndex: 1,
+        reflection: "El Tiempo narrativo define el orden de presentación de los hechos (si es lineal, si usa retrospecciones/flashbacks, o anticipaciones) y la duración de cada suceso."
+      },
+      {
+        topic: "Ortografía y Pronombres",
+        question: "¿Cuál es la diferencia teórica principal entre el uso de 'por qué' y 'porque'?",
+        options: [
+          "\"Porque\" sirve para formular preguntas directas o indirectas, mientras que \"por qué\" sirve para expresar duda al final.",
+          "\"Por qué\" (separado y con tilde) sirve para hacer preguntas directas o indirectas, mientras que \"porque\" (junto y sin tilde) sirve para responder o explicar causas.",
+          "\"Por qué\" se utiliza en conversaciones informales y \"porque\" se reserva solo para documentos legales y académicos."
+        ],
+        correctIndex: 1,
+        reflection: "Usamos 'por qué' (dos palabras, tilde en qué) cuando requerimos saber una razón o causa (ej: ¿Por qué no viniste?). Usamos 'porque' (una sola palabra, sin tilde) como conjunción para justificar o dar la respuesta (ej: Porque me quedé dormido)."
+      },
+      {
+        topic: "Ortografía y Pronombres",
+        question: "¿Qué son las palabras homófonas?",
+        options: [
+          "Son palabras que expresan ideas contrarias y se escriben totalmente diferente.",
+          "Son palabras que se pronuncian y se escriben exactamente igual, pero poseen múltiples significados.",
+          "Son palabras que suenan igual al pronunciarlas, pero su ortografía y sus significados son diferentes."
+        ],
+        correctIndex: 2,
+        reflection: "Las palabras homófonas tienen igual pronunciación acústica, pero diferente grafía (letras) y significado. Por ejemplo: tubo (cilindro) y tuvo (verbo tener)."
+      },
+      {
+        topic: "Palabras Homófonas",
+        question: "¿Cuál de las siguientes definiciones corresponde a la palabra “vaya” (con V e Y)?",
+        options: [
+          "Es una forma conjugada del verbo “ir” (ej. 'Espero que ella vaya mañana').",
+          "Se refiere a un fruto carnoso, pequeño y redondo que es comestible.",
+          "Representa una cerca, reja o vallado que delimita un terreno."
+        ],
+        correctIndex: 0,
+        reflection: "'Vaya' con V e Y pertenece exclusivamente al verbo IR. El fruto se escribe 'baya' (con B) y el obstáculo o reja es 'valla' (con LL)."
+      },
+      {
+        topic: "Palabras Homófonas",
+        question: "¿Cuál de las siguientes definiciones corresponde a la palabra “calló” (con LL y tilde en la O)?",
+        options: [
+          "Es la forma del verbo “callar” en pasado que indica que alguien guardó silencio.",
+          "Es la acumulación de piel endurecida en las manos o pies por roce constante.",
+          "Es la forma del verbo “caer” que indica que una persona fue al suelo."
+        ],
+        correctIndex: 0,
+        reflection: "'Calló' (del verbo callar, guardar silencio) se escribe con LL y tilde. La dureza de la piel es 'callo' (sin tilde) y tropezar e ir al suelo es 'cayó' (del verbo caer, con Y)."
+      },
+      {
+        topic: "Género Dramático",
+        question: "¿Qué son las acotaciones en un libreto de obra dramática o teatral?",
+        options: [
+          "Los discursos largos que deben dar los personajes principales al inicio.",
+          "Las notas e indicaciones del autor (generalmente entre paréntesis y cursiva) que guían los movimientos, tono, gestos y escenografía.",
+          "Las opiniones críticas que publica el público después de la representación de la obra."
+        ],
+        correctIndex: 1,
+        reflection: "Las acotaciones son textos del dramaturgo dirigidos al director y actores para indicarles cómo debe ser el ambiente o cómo actuar física y emocionalmente en escena. No se pronuncian en los diálogos."
+      },
+      {
+        topic: "Elementos del Género Narrativo",
+        question: "Si una historia inicia con: \"Caminé por el sendero oscuro sintiendo el frío de la noche, mientras me preguntaba si había tomado la decisión correcta\", ¿qué narrador se emplea?",
+        options: [
+          "Narrador omnisciente",
+          "Narrador protagonista",
+          "Narrador testigo"
+        ],
+        correctIndex: 1,
+        reflection: "La narración está construida en primera persona del singular ('caminé', 'me preguntaba'). Quien narra es la persona a la que le ocurren las acciones principales, lo que define a un narrador protagonista."
+      },
+      {
+        topic: "Las Lenguas y Jergas",
+        question: "Si vas a enviar una solicitud al Rector o Rectora de tu colegio para pedir el uso del laboratorio, ¿qué registro lingüístico es el apropiado?",
+        options: [
+          "Registro formal (con lenguaje ordenado, correcto y respetuoso).",
+          "Registro coloquial (el que usas en confianza con tu mejor amigo).",
+          "Registro vulgar o descuidado."
+        ],
+        correctIndex: 0,
+        reflection: "En correspondencia formal dirigida a autoridades educativas, el respeto y la seriedad exigen el uso del registro formal, con terminología precisa y fórmulas de cortesía."
+      },
+      {
+        topic: "Ensayo y Crónica Periodística",
+        question: "¿Qué es un \"argumento de autoridad\" en un ensayo académico?",
+        options: [
+          "Una opinión obligatoria que impone el director escolar sin dar justificaciones.",
+          "Un razonamiento que se defiende respaldándose en la opinión o datos de un experto, especialista o institución de gran reputación.",
+          "La conclusión en donde se reafirma la tesis del ensayo."
+        ],
+        correctIndex: 1,
+        reflection: "Un argumento de autoridad utiliza la credibilidad y conocimientos de un científico, autor o institución de prestigio (como la ONU, universidades, etc.) para darle peso a tus propias ideas."
+      },
+      {
+        topic: "Palabras Homófonas",
+        question: "Identifica la opción que utiliza correctamente las palabras homófonas \"tubo\" y \"tuvo\":",
+        options: [
+          "El plomero compró un tuvo de metal para la pared y mi hermano tubo que trabajar.",
+          "El plomero compró un tubo de metal para la pared y mi hermano tuvo que trabajar.",
+          "El plomero compró un tuvo de metal para la pared y mi hermano tuvo que trabajar."
+        ],
+        correctIndex: 1,
+        reflection: "'Tubo' (con B) es la pieza cilíndrica hueca usada en plomería o construcción. 'Tuvo' (con V) es la conjugación en pasado del verbo tener."
+      },
+      {
+        topic: "La Oralidad",
+        question: "¿Por qué la tradición oral fue fundamental para las antiguas civilizaciones humanas antes del nacimiento de la escritura?",
+        options: [
+          "Porque permitía guardar y heredar los mitos, valores y conocimientos históricos entre generaciones mediante cantos, poemas y relatos memorizados.",
+          "Porque hacía innecesario que las personas tuvieran que pensar sobre su entorno.",
+          "Porque evitaba que las personas se comunicaran oralmente con extraños."
+        ],
+        correctIndex: 0,
+        reflection: "Ante la ausencia de registros escritos, la voz humana y la memoria fueron los únicos soportes de la cultura. Los narradores orales memorizaban extensas sagas e historias para educar a los jóvenes."
+      }
+    ];
+
+    // =========================================================================
+    // LÓGICA DE LA APLICACIÓN
+    // =========================================================================
+    let studentName = "";
+    let studentCourse = "";
+    let currentQuestionIndex = 0;
+    let score = 0;
+    let selectedOptionIndex = null;
+    let incorrectAnswersList = []; // Almacena preguntas en las que se falló
+    let attemptsCount = 0;
+
+    // Elementos del DOM - Registro
+    const screenRegister = document.getElementById('screen-register');
+    const inputName = document.getElementById('student-name');
+    const inputCourse = document.getElementById('student-course');
+    const btnStart = document.getElementById('btn-start');
+
+    // Elementos del DOM - Cuestionario
+    const screenQuiz = document.getElementById('screen-quiz');
+    const badgeName = document.getElementById('badge-name');
+    const badgeCourse = document.getElementById('badge-course');
+    const progressIndicator = document.getElementById('progress-indicator');
+    const progressBar = document.getElementById('progress-bar');
+    const questionTopic = document.getElementById('question-topic');
+    const questionText = document.getElementById('question-text');
+    const optionsList = document.getElementById('options-list');
+    const feedbackPanel = document.getElementById('feedback-panel');
+    const feedbackStatus = document.getElementById('feedback-status');
+    const feedbackReflection = document.getElementById('feedback-reflection');
+    const btnNext = document.getElementById('btn-next');
+
+    // Elementos del DOM - Resultados
+    const screenResults = document.getElementById('screen-results');
+    const resultsStudent = document.getElementById('results-student');
+    const scoreNumber = document.getElementById('score-number');
+    const statCorrect = document.getElementById('stat-correct');
+    const statIncorrect = document.getElementById('stat-incorrect');
+    const messageBox = document.getElementById('message-box');
+    const reviewSection = document.getElementById('review-section');
+    const reviewList = document.getElementById('review-list');
+    const btnRestart = document.getElementById('btn-restart');
+
+    // Validar el formulario de ingreso
+    function validateForm() {
+      const nameVal = inputName.value.trim();
+      const courseVal = inputCourse.value.trim();
+      btnStart.disabled = !(nameVal.length > 2 && courseVal.length >= 2);
+    }
+
+    inputName.addEventListener('input', validateForm);
+    inputCourse.addEventListener('input', validateForm);
+
+    // Iniciar Cuestionario
+    btnStart.addEventListener('click', () => {
+      studentName = inputName.value.trim();
+      studentCourse = inputCourse.value.trim();
+      attemptsCount++;
+
+      // Configurar insignias de información del estudiante
+      badgeName.textContent = `Estudiante: ${studentName}`;
+      badgeCourse.textContent = `Curso: ${studentCourse}`;
+
+      // Resetear estado del cuestionario
+      currentQuestionIndex = 0;
+      score = 0;
+      incorrectAnswersList = [];
+      
+      // Mostrar pantalla del cuestionario
+      screenRegister.classList.add('hidden');
+      screenResults.classList.add('hidden');
+      screenQuiz.classList.remove('hidden');
+
+      loadQuestion();
+    });
+
+    // Cargar Pregunta Actual
+    function loadQuestion() {
+      // Ocultar feedback y botón siguiente
+      feedbackPanel.classList.add('hidden');
+      btnNext.classList.add('hidden');
+      selectedOptionIndex = null;
+
+      const q = questions[currentQuestionIndex];
+
+      // Actualizar progreso
+      const progressPercent = (currentQuestionIndex / questions.length) * 100;
+      progressBar.style.width = `${progressPercent}%`;
+      progressIndicator.textContent = `Pregunta ${currentQuestionIndex + 1} de ${questions.length}`;
+
+      // Insertar textos
+      questionTopic.textContent = q.topic;
+      questionText.textContent = q.question;
+
+      // Limpiar opciones anteriores
+      optionsList.innerHTML = '';
+
+      // Crear botones de opción
+      const letters = ['A', 'B', 'C', 'D'];
+      q.options.forEach((option, idx) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'option-btn';
+        
+        const letterSpan = document.createElement('span');
+        letterSpan.className = 'option-letter';
+        letterSpan.textContent = letters[idx] || (idx + 1);
+
+        const textSpan = document.createElement('span');
+        textSpan.textContent = option;
+
+        button.appendChild(letterSpan);
+        button.appendChild(textSpan);
+
+        button.addEventListener('click', () => selectOption(idx));
+        optionsList.appendChild(button);
+      });
+    }
+
+    // Seleccionar Opción
+    function selectOption(selectedIndex) {
+      if (selectedOptionIndex !== null) return; // Evitar que vuelva a responder
+      selectedOptionIndex = selectedIndex;
+
+      const q = questions[currentQuestionIndex];
+      const isCorrect = (selectedIndex === q.correctIndex);
+      const optionButtons = optionsList.querySelectorAll('.option-btn');
+
+      // Deshabilitar todos los botones para evitar doble clic
+      optionButtons.forEach((btn, idx) => {
+        btn.disabled = true;
+        
+        // Colorear según la respuesta correcta
+        if (idx === q.correctIndex) {
+          btn.classList.add('correct'); // Resalta la correcta
+        } else if (idx === selectedIndex) {
+          btn.classList.add('incorrect'); // Resalta la elegida si está mal
+        }
+      });
+
+      // Mostrar Panel de Retroalimentación con reflexión
+      feedbackPanel.className = 'feedback-panel'; // reset clases
+      if (isCorrect) {
+        score++;
+        feedbackPanel.classList.add('correct');
+        feedbackStatus.innerHTML = '<span>🌟 ¡Bien hecho!</span>';
+        feedbackReflection.textContent = q.reflection;
+      } else {
+        feedbackPanel.classList.add('incorrect');
+        feedbackStatus.innerHTML = '<span>💡 Incorrecto</span>';
+        // Explicación de por qué está mal de forma pedagógica
+        feedbackReflection.textContent = q.reflection;
+
+        // Guardar pregunta en la lista de revisión
+        incorrectAnswersList.push({
+          questionText: q.question,
+          selectedAnswerText: q.options[selectedIndex],
+          correctAnswerText: q.options[q.correctIndex],
+          reflection: q.reflection
+        });
+      }
+      feedbackPanel.classList.remove('hidden');
+      btnNext.classList.remove('hidden');
+
+      // Autoscroll para asegurar que el feedback y botón se vean en pantallas pequeñas
+      setTimeout(() => {
+        btnNext.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 100);
+    }
+
+    // Botón Siguiente
+    btnNext.addEventListener('click', () => {
+      currentQuestionIndex++;
+      if (currentQuestionIndex < questions.length) {
+        loadQuestion();
+      } else {
+        showResults();
+      }
+    });
+
+    // Mostrar Pantalla de Resultados
+    function showResults() {
+      screenQuiz.classList.add('hidden');
+      screenResults.classList.remove('hidden');
+
+      // Nota oficial del Ecuador (sobre 10 puntos)
+      const rawGrade = (score / questions.length) * 10;
+      const finalGrade = rawGrade.toFixed(2);
+
+      scoreNumber.textContent = finalGrade;
+      statCorrect.textContent = score;
+      statIncorrect.textContent = questions.length - score;
+      resultsStudent.textContent = `${studentName} • ${studentCourse} (Intento #${attemptsCount})`;
+
+      // Mensaje pedagógico adaptativo
+      let message = "";
+      if (rawGrade >= 9) {
+        message = "<strong>¡Fabuloso!</strong> 🏆 Tu rendimiento es sobresaliente. Has comprendido a fondo todos los temas y estás sumamente preparado para rendir tu examen supletorio con total éxito. ¡Sigue adelante!";
+      } else if (rawGrade >= 7) {
+        message = "<strong>¡Muy buen trabajo!</strong> 👍 Has aprobado la simulación. Tienes las bases sólidas, pero te sugerimos revisar los errores cometidos en el listado de abajo para asegurar una nota perfecta en el supletorio.";
+      } else {
+        message = "<strong>¡No te preocupes y sigue intentándolo!</strong> 💪 El aprendizaje es un camino de práctica. Te sugerimos revisar las explicaciones de las preguntas falladas a continuación y realizar el cuestionario de nuevo. ¡Tú puedes lograrlo!";
+      }
+      messageBox.innerHTML = message;
+
+      // Mostrar revisión de errores
+      if (incorrectAnswersList.length > 0) {
+        reviewList.innerHTML = '';
+        incorrectAnswersList.forEach((item, index) => {
+          const itemDiv = document.createElement('div');
+          itemDiv.className = 'review-item';
+          
+          itemDiv.innerHTML = `
+            <div class="review-item-q">${index + 1}. ${item.questionText.replace(/\n/g, '<br>')}</div>
+            <div class="review-item-answers">
+              <div>Tu respuesta: <span class="ans-incorrect">${item.selectedAnswerText}</span></div>
+              <div>Respuesta correcta: <span class="ans-correct">${item.correctAnswerText}</span></div>
+            </div>
+            <div class="review-item-explanation">
+              <strong>Explicación:</strong> ${item.reflection}
+            </div>
+          `;
+          reviewList.appendChild(itemDiv);
+        });
+        reviewSection.classList.remove('hidden');
+      } else {
+        reviewSection.classList.add('hidden');
+      }
+
+      // Intentar enviar datos a Google Sheets si la URL está configurada
+      sendDataToGoogleSheets(finalGrade);
+    }
+
+    // Botón Reiniciar
+    btnRestart.addEventListener('click', () => {
+      // Regresa a la pantalla de registro pero pre-llena los datos del alumno
+      inputName.value = studentName;
+      inputCourse.value = studentCourse;
+      validateForm();
+
+      screenResults.classList.add('hidden');
+      screenRegister.classList.remove('hidden');
+    });
+
+    // =========================================================================
+    // ENVIAR DATOS A GOOGLE SHEETS
+    // =========================================================================
+    function sendDataToGoogleSheets(grade) {
+      if (!GOOGLE_SHEETS_URL) {
+        console.log("Conexión con Google Sheets no configurada. Los datos locales son:", {
+          nombre: studentName,
+          curso: studentCourse,
+          calificacion: grade,
+          aciertos: score,
+          intentos: attemptsCount,
+          fecha: new Date().toLocaleString()
+        });
+        return;
+      }
+
+      const payload = {
+        name: studentName,
+        course: studentCourse,
+        score: grade,
+        correctAnswers: score,
+        totalQuestions: questions.length,
+        attempt: attemptsCount,
+        timestamp: new Date().toISOString()
+      };
+
+      // Se realiza un envío silencioso usando fetch con modo no-cors para evitar 
+      // bloqueos de origen cruzado en Apps Script si no está configurado el CORS
+      fetch(GOOGLE_SHEETS_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(payload)
+      })
+      .then(() => {
+        console.log("Datos enviados correctamente a Google Sheets.");
+      })
+      .catch((error) => {
+        console.error("Error al enviar los datos a Google Sheets:", error);
+      });
+    }
+  </script>
+</body>
+</html>
